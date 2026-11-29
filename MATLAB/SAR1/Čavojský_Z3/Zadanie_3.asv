@@ -1,0 +1,61 @@
+%vzdialenost (max.výška) =312
+clear all,clc
+load hodnoty.mat
+y=y1+y2+y3+y4+y5;
+y=y/5;
+i1=20*40;
+i2=25*40;
+
+
+figure
+plot(time,y)
+grid on
+
+y=y(i1:i2)-y(i1);
+y=y/100;
+
+time= time(i1:i2);
+time=time-time(1);
+
+figure
+plot(time,y)
+grid on
+
+global P I
+P=0.125;
+I=0.05;
+
+K=10/0.5;
+tau1=0.2;
+tau2=0.2;
+par=[K, tau1, tau2];
+
+
+
+
+function h=prech(par,t)
+global P I 
+K=par(1);
+tau1=par(2);
+tau2=par(3);
+Guro=tf(K*[P,I],[tau1*tau2,tau1+tau2,1,K*P,K*I]);
+h=step(Guro,t);
+end
+options= optimoptions('lsqcurvefit', MaxFunctionEvaluations=10000,MaxIterations=3000);
+paropt=lsqcurvefit(@prech, par,time,y,[],[],options)
+K=paropt(1)
+Tau1=paropt(2)
+Ta2=paropt(3)
+
+y0=prech(par,time);
+yopt=prech(paropt,time);
+
+figure
+plot(time,y)
+hold on
+plot(time,y0,'r')
+plot(time,yopt,"green")
+legend('Reálny systém','Pôvodnéé parametre','Optim8lne parametre','Location','best')
+title('Optimaliy8cia parametrov modelu')
+xlabel('Čas(s)')
+ylabel('Výška (mm)')

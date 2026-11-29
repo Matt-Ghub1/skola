@@ -1,0 +1,484 @@
+Library {
+  Name			  tom1ar8_lib
+  Version		  7.0
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "windows-1250"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime off
+  DisableAllScopes	  off
+  Created		  "Wed Oct 20 08:57:35 2010"
+  Creator		  "gvallabh"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "tom"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Mon Mar 20 19:00:07 2017"
+  RTWModifiedTimeStamp	  411936908
+  ModelVersionFormat	  "1.%<AutoIncrement:90>"
+  ConfigurationManager	  "none"
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  CovForceBlockReductionOff on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  CovModelRefEnable	  "Off"
+  CovExternalEMLEnable	  off
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    Orientation		    "right"
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchByCopyingInsideSignal off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      "M-S-Function"
+      FunctionName	      "mlfile"
+      DisplayMFileStacktrace  on
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      DataType		      "auto"
+      OutDataType	      "fixdt(1,16,0)"
+      OutScaling	      "[]"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+  }
+  System {
+    Name		    tom1ar8_lib
+    Location		    [16, 83, 649, 729]
+    Open		    off
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "usletter"
+    PaperUnits		    "inches"
+    TiledPaperMargins	    [0.500000, 0.500000, 0.500000, 0.500000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "91"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      Inport
+      Name		      "Bulb"
+      Position		      [135, 138, 165, 152]
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Inport
+      Name		      "Fan"
+      Position		      [135, 333, 165, 347]
+      Port		      "2"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Inport
+      Name		      "LED"
+      Position		      [135, 528, 165, 542]
+      Port		      "3"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      "M-S-Function"
+      Name		      "Real-Time Pacer"
+      Ports		      []
+      Position		      [40, 569, 142, 626]
+      FunctionName	      "msfun_realtime_pacer"
+      Parameters	      "simTimePerRealTime"
+      MaskType		      "RealTime_Pacer"
+      MaskDescription	      "Slow down a simulation to track real (i.e., wall clock) elapsed time. \n\n\"Speedup\" spe"
+      "cifies the ratio between simulation time and real time \n Speedup = N => N sec. of simulation time per sec. of r"
+      "eal time\n Speedup can be fractional (e.g., 0.5, 1.3). \n Speedup = inf => allow simulation to run at full speed"
+      "\n\nClick on the Help button for details."
+      MaskHelp		      "web('realtime_pacer_help.html', '-helpbrowser')"
+      MaskPromptString	      "Speedup (Simulation Time / Real Time):"
+      MaskStyleString	      "edit"
+      MaskTunableValueString  "on"
+      MaskEnableString	      "on"
+      MaskVisibilityString    "on"
+      MaskToolTipString	      "on"
+      MaskVariables	      "simTimePerRealTime=@1;"
+      MaskDisplay	      "fprintf('Real-Time Pacer\\nSpeedup = %g', simTimePerRealTime)"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "normalized"
+      MaskValueString	      "1"
+    }
+    Block {
+      BlockType		      "M-S-Function"
+      Name		      "Thermo-opto-mecahnical plant"
+      Ports		      [3, 17]
+      Position		      [205, 44, 365, 636]
+      FunctionName	      "tom1ar8"
+      Parameters	      "Ts,com,baud,fTt,fTl,fTf"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Board temperature"
+      Position		      [570, 53, 600, 67]
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Filtered internal temperature"
+      Position		      [475, 88, 505, 102]
+      Port		      "2"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Derivative of internal temperature"
+      Position		      [570, 123, 600, 137]
+      Port		      "3"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      " "
+      Position		      [475, 158, 505, 172]
+      Port		      "4"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Derivative of external temperature"
+      Position		      [570, 193, 600, 207]
+      Port		      "5"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Filtered linear light intensity"
+      Position		      [475, 228, 505, 242]
+      Port		      "6"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Derivative of linear light intensity"
+      Position		      [570, 263, 600, 277]
+      Port		      "7"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Filtered logaritmic light intensity"
+      Position		      [475, 298, 505, 312]
+      Port		      "8"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Derivative of logaritmic light intensity"
+      Position		      [570, 333, 600, 347]
+      Port		      "9"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Bulb current"
+      Position		      [475, 368, 505, 382]
+      Port		      "10"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Bulb voltage"
+      Position		      [570, 403, 600, 417]
+      Port		      "11"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Fan current"
+      Position		      [475, 438, 505, 452]
+      Port		      "12"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Fan voltage"
+      Position		      [570, 473, 600, 487]
+      Port		      "13"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Fan filtered rpm"
+      Position		      [475, 508, 505, 522]
+      Port		      "14"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Derivative of fan rpm"
+      Position		      [570, 543, 600, 557]
+      Port		      "15"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Count fan rpms from start experiment"
+      Position		      [475, 578, 505, 592]
+      Port		      "16"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Cycle duration measurement"
+      Position		      [570, 613, 600, 627]
+      Port		      "17"
+      IconDisplay	      "Port number"
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      1
+      DstBlock		      "Board temperature"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      2
+      DstBlock		      "Filtered internal temperature"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      3
+      DstBlock		      "Derivative of internal temperature"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      4
+      DstBlock		      " "
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      5
+      DstBlock		      "Derivative of external temperature"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      6
+      DstBlock		      "Filtered linear light intensity"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      7
+      DstBlock		      "Derivative of linear light intensity"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Bulb"
+      SrcPort		      1
+      DstBlock		      "Thermo-opto-mecahnical plant"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Fan"
+      SrcPort		      1
+      DstBlock		      "Thermo-opto-mecahnical plant"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "LED"
+      SrcPort		      1
+      DstBlock		      "Thermo-opto-mecahnical plant"
+      DstPort		      3
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      8
+      DstBlock		      "Filtered logaritmic light intensity"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      9
+      DstBlock		      "Derivative of logaritmic light intensity"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      10
+      DstBlock		      "Bulb current"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      11
+      DstBlock		      "Bulb voltage"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      12
+      DstBlock		      "Fan current"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      13
+      DstBlock		      "Fan voltage"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      14
+      DstBlock		      "Fan filtered rpm"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      15
+      DstBlock		      "Derivative of fan rpm"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      17
+      DstBlock		      "Cycle duration measurement"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Thermo-opto-mecahnical plant"
+      SrcPort		      16
+      DstBlock		      "Count fan rpms from start experiment"
+      DstPort		      1
+    }
+    Annotation {
+      Name		      "Simulink Library For the TOM Package"
+      Position		      [208, 19]
+      TeXMode		      "on"
+      FontName		      "@Arial Unicode MS"
+      FontSize		      20
+    }
+    Annotation {
+      Name		      "REALTIME\nPACER\nBLOCK"
+      Position		      [48, 538]
+      HorizontalAlignment     "left"
+    }
+    Annotation {
+      Position		      [362, 160]
+    }
+    Annotation {
+      Position		      [151, 286]
+    }
+    Annotation {
+      Name		      "Filtered externom temperature"
+      Position		      [490, 177]
+    }
+  }
+}
