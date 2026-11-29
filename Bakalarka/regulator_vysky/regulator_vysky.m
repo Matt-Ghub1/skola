@@ -119,8 +119,8 @@ stopMotor(s);
 
 %% ---------- VYSLEDKY ----------
 if ~isempty(logd)
-    save(fname, "logd");
-    fprintf("Ulozene: %s\n", fname);
+    % save(fname, "logd");
+    % fprintf("Ulozene: %s\n", fname);
     figure
     subplot(2,1,1)
     plot(logd(:,1), logd(:,2), "k--", logd(:,1), logd(:,3), "b"), grid on
