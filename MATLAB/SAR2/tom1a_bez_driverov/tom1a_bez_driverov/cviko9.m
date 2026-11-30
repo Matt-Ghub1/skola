@@ -28,12 +28,18 @@ adamtf = tf(K,[T 1],"InputDelay", D)
 
 
 a=1/T
-Ks=1/K
+Ks=K/T
 Tc=0.5;     %urcujem na zaklade rychlosti systemu
 
 KP=((1/Tc)-a)/Ks
 
 porucha=6425/10;
+
+%% data 2
+clear, clc, close all;
+
+load('data2.mat')
+
 
 
 

@@ -45,10 +45,13 @@ cleanup = onCleanup(@() stopMotor(s)); %#ok<NASGU>
 
 disp("Cakam na Arduino (po otvoreni portu sa resetuje, rele ~10 s)...");
 tWait = tic; buf = [];
+
+
+
 while numel(buf) < 25
     if toc(tWait) > 40, error("Arduino neposiela data (senzor? port?)."); end
     v = readLine(s);
-    if numel(v) == 4 && v(3) > 0 && v(3) < 4000
+    if numel(v) == 4 && v(3) > 0 && v(3) < 4000    %v(3) = IRalt, vyska z infra senzora, v(4)=USalt je ToF
         buf(end+1) = v(3); %#ok<AGROW>
     end
 end
@@ -58,9 +61,11 @@ fprintf("Zaciatocna vyska: %.0f mm\n", y0);
 %% ---------- HLAVNA SLUCKA ----------
 phase = 1;                              % 1 vzlet, 2 drzanie, 3 pristatie
 r = y0; yf = y0; yfPrev = y0; yLast = y0; I = 0; u = uMin;
-tPhase = tic; tStart = tic; tLastOk = tic;
-logd = zeros(0,5);                      % [t r y u yf]
+tPhase = tic; tStart = tic; tLastOk = tic;                      %tic je stopwatch,toc cita stopwatch.
+logd = zeros(0,5);                      % [t r y u yf]          %cas, ziadana vyska, vyska zo senzora, u je PWM, yf je vyska filtrovana
 fname = "meranie_" + mode + "_" + string(datetime("now","Format","yyyyMMdd_HHmmss")) + ".mat";
+
+
 
 while true
     v = readLine(s);

@@ -1,3 +1,5 @@
+clc, close all;
+
 load('meranie_let_20261126_151303.mat')
 PWM=logd(:,4);
 time=logd(:,1);
@@ -24,7 +26,7 @@ compare(zv, sys_a, sys_b, sys_c, sys_d)   % pozri fit %
 
 % letove_data=iddata(ToF,PWM,0.0195)
 
-sys_final=sys_b;
+sys_final=sys_a;
 [num, den]= tfdata(sys_final, 'v')
 save('model_b.mat','sys_final','u0','y0','Ts')
 
@@ -38,7 +40,6 @@ simIn_ToF = [t, ToF(idx)];            % namerana vyska pre porovnanie
 sys_ss = idss(sys_final);
 x0 = findstates(sys_ss, data, Inf);   % počiatočný stav, aby model štartoval tam, kde meranie
 
-sim('sim_model.slx')
 
 %% state space
 tu = (0:Ts:t(end))';                       % rovnomerný čas
@@ -54,9 +55,25 @@ y = lsim(ss(A,B,C,D), uu, tu, x0);
 figure, plot(tu, ym), hold on, plot(tu, y + y0), grid on
 legend('namerana','model'), xlabel('cas [s]'), ylabel('vyska [mm]')
 
-%% regulator na modeli
+%% regulator na model
 Kp = 0.5;  Kd = 0.15;  Ts = 0.02;
 
 tr = (0:Ts:40)';
 r  = interp1([0 2 4 14 16 40], y0 + [0 0 60 60 0 0], tr);   % rampa hore, držanie, rampa dole
 simIn_r = [tr r];
+%% vypis dolezitych kriterii
+%% vypis dolezitych kriterii
+G = tf(sys_final)            % prenosová funkcia
+p = pole(G)                  % póly
+z = zero(G)                  % nuly
+K = dcgain(G)                % statické zosilnenie [mm/us]
+damp(G)                      % wn a zeta pólov
+
+figure, pzmap(G), grid on                      % póly a nuly
+figure, step(G*10), grid on                    % odozva na skok PWM o +10 us
+figure, compare(zv, sys_final), grid on        % fit na validačných dátach
+figure, resid(zv, sys_final)                   % reziduá
+
+figure, rlocus(G), grid on                     % pri akom Kp stratí slučka stabilitu
+Creg = pidtune(G, 'PIDF', 0.3)                 % PID s priečnou frekvenciou 0,3 rad/s
+figure, margin(Creg*G), grid on                % rezervy v zosilnení a fáze
