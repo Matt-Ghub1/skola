@@ -18,7 +18,7 @@
 cas=0;
 otacky=0;
 
-sim('demo_fan');
+% sim('demo_fan');
 
 %%
 save('cviko9_data.mat');
