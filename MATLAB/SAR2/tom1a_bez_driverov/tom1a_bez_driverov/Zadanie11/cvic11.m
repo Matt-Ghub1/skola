@@ -3,7 +3,6 @@
 load('meranie_P_bez_kompenzaciou.mat')
 TD=0.1;
 Kc=(exp(-1-a*TD)/(Ks*TD))
-
 Tf=0.9;
 di=2;       %porucha v podsate skok z 50 na 70 je 20 percent, a z toho 10%, je 2
 TC=1.2;
